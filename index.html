@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Universitas Cakrawala — Tur Kampus 3D</title>
+    <meta
+      name="description"
+      content="Tur kampus virtual 3D Universitas Cakrawala. Jelajahi enam destinasi utama, klik setiap gedung untuk melihat fasilitasnya."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f4a3c'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%23d9613a'/%3E%3Ctext x='9' y='22' font-family='Helvetica,Arial' font-size='16' font-weight='700' fill='%23f6f1e6'%3EC%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="hero-open">
+    <main id="app">
+      <canvas id="scene" aria-label="Pemandangan kampus 3D Universitas Cakrawala"></canvas>
+      <div id="labels"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span class="brand-text">
+            <strong>Cakrawala</strong>
+            <small>Tur Kampus 3D</small>
+          </span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="reset-btn" type="button">Reset tampilan</button>
+          <button class="btn btn-primary" id="tour-btn" type="button">Mulai tur</button>
+        </div>
+      </header>
+
+      <section class="hero" id="hero">
+        <div class="hero-inner">
+          <p class="eyebrow">Tur kampus virtual · Universitas Cakrawala</p>
+          <h1>Keliling kampus,<br /><em>langsung dari layar.</em></h1>
+          <p class="hero-copy">
+            Enam destinasi utama dirender dalam 3D. Putar, dekati, dan klik setiap gedung
+            untuk melihat fasilitasnya — tanpa perlu datang ke lokasi.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="hero-tour" type="button">Mulai tur 3D</button>
+            <button class="btn btn-ghost btn-lg" id="hero-explore" type="button">Jelajahi bebas</button>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>Destinasi</dt>
+              <dd>6</dd>
+            </div>
+            <div>
+              <dt>Luas kampus</dt>
+              <dd>32 ha</dd>
+            </div>
+            <div>
+              <dt>Akses</dt>
+              <dd>24/7</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <aside class="card" id="card" aria-live="polite">
+        <div class="card-head">
+          <span class="card-cat" id="card-cat"></span>
+          <button class="card-close" id="card-close" type="button" aria-label="Tutup detail">✕</button>
+        </div>
+        <h2 id="card-title"></h2>
+        <p class="card-desc" id="card-desc"></p>
+        <ul class="card-facilities" id="card-facilities"></ul>
+        <div class="card-foot">
+          <span class="card-index" id="card-index"></span>
+          <button class="card-next" id="card-next" type="button">Berikutnya →</button>
+        </div>
+      </aside>
+
+      <div class="tourbar" id="tourbar">
+        <button class="tour-arrow" id="tour-prev" type="button" aria-label="Destinasi sebelumnya">←</button>
+        <div class="tour-stops" id="tour-stops"></div>
+        <button class="tour-arrow" id="tour-next" type="button" aria-label="Destinasi berikutnya">→</button>
+      </div>
+
+      <p class="hint" id="hint">Seret untuk memutar · Scroll untuk zoom · Klik gedung untuk detail</p>
+
+      <div class="loader" id="loader">
+        <div class="loader-inner">
+          <span class="brand-mark brand-mark-lg" aria-hidden="true">C</span>
+          <h2>Menyiapkan kampus 3D</h2>
+          <p>Membangun gedung, jalur, dan pepohonan…</p>
+          <div class="loader-track"><span id="loader-bar"></span></div>
+          <span class="loader-pct" id="loader-pct">0%</span>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
